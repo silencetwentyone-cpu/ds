@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #14110e;
+  --color-card: #1c1916;
+  --color-line: #3a332c;
+  --color-ink: #f3ede4;
+  --color-mute: #a3988c;
+  --color-gold: #c4a574;
+  --color-fail: #c45c4a;
+  --color-tone-0: #c4a574;
+  --color-tone-1: #d8c7a5;
+  --color-tone-2: #8c7b66;
+  --color-tone-3: #a3988c;
+  --color-tone-4: #e4d5bc;
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-display: "Jost", Futura, "Trebuchet MS", sans-serif;
+  --font-mono: "Jost", Futura, "Trebuchet MS", sans-serif;
+  --radius-lg: 0.625rem;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    font-weight: 500;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+}
+
+@keyframes ds-rule-run {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.82); }
+}
+
+@keyframes ds-rule-stop {
+  to { transform: scaleX(1); }
+}
+
+.ds-rule-load {
+  transform-origin: left center;
+  animation: ds-rule-run 20s cubic-bezier(0.16, 0.45, 0.2, 1) forwards;
+}
+
+.ds-rule-done {
+  animation: ds-rule-stop 0.45s cubic-bezier(0.16, 0.02, 0.08, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
